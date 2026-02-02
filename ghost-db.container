@@ -1,0 +1,16 @@
+[Unit]
+Description=Ghost MySQL Database
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=ghost-db
+Image=docker.io/library/mysql:8.0
+Network=ghost
+
+Environment=MYSQL_ROOT_PASSWORD=FOOBAR
+
+Volume=%h/ghost/db:/var/lib/mysql:Z,U
+
+[Install]
+WantedBy=default.target
